@@ -1,0 +1,501 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized BARBARDIYA PATHAO company administrator with granular role permissions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "OPERATOR", "FINANCE", "SUPPORT"] },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "active": { "type": "boolean" },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Registered customer account inside Barabardiya Municipality.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "wardNumber": { "type": "integer" },
+        "address": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "ne"] },
+        "rating": { "type": "number" },
+        "totalRides": { "type": "integer" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED", "DELETION_REQUESTED"] },
+        "pinConfigured": { "type": "boolean" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "soundEnabled": { "type": "boolean" },
+        "vibrationEnabled": { "type": "boolean" },
+        "highContrastMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "fullName", "email", "phone", "phoneVerified",
+        "wardNumber", "address", "language", "rating", "totalRides",
+        "accountStatus", "pinConfigured", "createdAt", "updatedAt"
+      ]
+    },
+    "DriverProfile": {
+      "title": "DriverProfile",
+      "description": "Driver account with verification, work hours, break mode, zone preference, and incentives.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "AUTO"] },
+        "vehicleModel": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "licenseNumber": { "type": "string" },
+        "citizenshipNumber": { "type": "string" },
+        "licenseExpiry": { "type": "string" },
+        "maintenanceDueKm": { "type": "integer" },
+        "wardNumber": { "type": "integer" },
+        "preferredZone": { "type": "string" },
+        "address": { "type": "string" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "SUSPENDED"] },
+        "online": { "type": "boolean" },
+        "onBreak": { "type": "boolean" },
+        "onlineMinutesToday": { "type": "integer" },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "insideMunicipality": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "totalRides": { "type": "integer" },
+        "totalEarningsNpr": { "type": "number" },
+        "commissionDueNpr": { "type": "number" },
+        "referralCode": { "type": "string" },
+        "incentiveBonusNpr": { "type": "number" },
+        "rejectionReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "fullName", "email", "phone", "phoneVerified",
+        "vehicleType", "vehicleModel", "vehicleNumber", "licenseNumber",
+        "citizenshipNumber", "wardNumber", "address", "approvalStatus",
+        "online", "currentLat", "currentLng", "insideMunicipality",
+        "rating", "totalRides", "totalEarningsNpr", "commissionDueNpr",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "DriverPresence": {
+      "title": "DriverPresence",
+      "description": "Non-PII live driver presence visible to customers inside Barabardiya Municipality.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "AUTO"] },
+        "vehicleModel": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "rating": { "type": "number" },
+        "totalRides": { "type": "integer" },
+        "approved": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "onBreak": { "type": "boolean" },
+        "insideMunicipality": { "type": "boolean" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "preferredZone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "vehicleType", "vehicleModel", "vehicleNumber",
+        "rating", "totalRides", "approved", "online", "insideMunicipality",
+        "lat", "lng", "createdAt", "updatedAt"
+      ]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Ride booking request, multi-driver negotiation, live tracking, multi-stop, and payment record.",
+      "type": "object",
+      "properties": {
+        "rideCode": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "bookedForName": { "type": "string" },
+        "bookedForPhone": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "AUTO"] },
+        "vehicleNumber": { "type": "string" },
+        "pickupAddress": { "type": "string" },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "dropoffAddress": { "type": "string" },
+        "dropoffLat": { "type": "number" },
+        "dropoffLng": { "type": "number" },
+        "stopsSummary": { "type": "string" },
+        "stopCount": { "type": "integer" },
+        "returnTrip": { "type": "boolean" },
+        "scheduledLabel": { "type": "string" },
+        "promoCode": { "type": "string" },
+        "discountNpr": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "estimatedMinutes": { "type": "integer" },
+        "suggestedFareNpr": { "type": "number" },
+        "offeredFareNpr": { "type": "number" },
+        "counterFareNpr": { "type": "number" },
+        "finalFareNpr": { "type": "number" },
+        "fareLocked": { "type": "boolean" },
+        "commissionNpr": { "type": "number" },
+        "driverNetNpr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "ESEWA", "KHALTI", "WALLET"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PENDING_VERIFICATION", "PAID"] },
+        "paymentReference": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["REQUESTED", "COUNTER_OFFERED", "ACCEPTED", "ARRIVING", "IN_PROGRESS", "COMPLETED", "CANCELLED", "EXPIRED"]
+        },
+        "expiresAtEpochMs": { "type": "integer" },
+        "negotiationLog": { "type": "string" },
+        "shareCustomerLiveLocation": { "type": "boolean" },
+        "customerLat": { "type": "number" },
+        "customerLng": { "type": "number" },
+        "driverLat": { "type": "number" },
+        "driverLng": { "type": "number" },
+        "cancellationReason": { "type": "string" },
+        "cancelledBy": { "type": "string", "enum": ["CUSTOMER", "DRIVER", "ADMIN", "SYSTEM"] },
+        "customerRating": { "type": "integer" },
+        "customerReview": { "type": "string" },
+        "driverRating": { "type": "integer" },
+        "driverReview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rideCode", "customerId", "customerName", "customerPhone",
+        "vehicleType", "pickupAddress", "pickupLat", "pickupLng",
+        "dropoffAddress", "dropoffLat", "dropoffLng", "distanceKm",
+        "estimatedMinutes", "offeredFareNpr", "finalFareNpr",
+        "commissionNpr", "driverNetNpr", "paymentMethod", "paymentStatus",
+        "status", "shareCustomerLiveLocation", "createdAt", "updatedAt"
+      ]
+    },
+    "FareOffer": {
+      "title": "FareOffer",
+      "description": "Individual driver fare offer or counter-offer on a ride request.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "AUTO"] },
+        "vehicleModel": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "driverRating": { "type": "number" },
+        "distanceToPickupKm": { "type": "number" },
+        "etaMinutes": { "type": "integer" },
+        "proposedFareNpr": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED", "EXPIRED"] },
+        "expiresAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rideId", "driverId", "driverName", "vehicleType", "vehicleNumber",
+        "driverRating", "proposedFareNpr", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "In-ride chat message between customer and assigned driver.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["CUSTOMER", "DRIVER"] },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideId", "senderId", "senderRole", "senderName", "text", "createdAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Customer or Driver wallet balance and settlement totals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "DRIVER"] },
+        "balanceNpr": { "type": "number" },
+        "refundBalanceNpr": { "type": "number" },
+        "promoCreditsNpr": { "type": "number" },
+        "totalEarnedNpr": { "type": "number" },
+        "totalCommissionNpr": { "type": "number" },
+        "cashCollectedNpr": { "type": "number" },
+        "digitalEarningsNpr": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "balanceNpr", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Auditable ledger entry for wallet, ride payment, payout, refund, or promo credit.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "DRIVER"] },
+        "txType": { "type": "string" },
+        "amountNpr": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "referenceCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED", "REJECTED"] },
+        "rideId": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "txType", "amountNpr", "status", "description", "createdAt"]
+    },
+    "PayoutOrRefundRequest": {
+      "title": "PayoutOrRefundRequest",
+      "description": "Driver withdrawal or customer refund request requiring Company Admin approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "requestType": { "type": "string", "enum": ["DRIVER_WITHDRAWAL", "CUSTOMER_REFUND", "WALLET_TOPUP"] },
+        "amountNpr": { "type": "number" },
+        "provider": { "type": "string", "enum": ["ESEWA", "KHALTI", "BANK", "CASH"] },
+        "accountDetails": { "type": "string" },
+        "rideId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "requestType", "amountNpr", "provider", "status", "createdAt", "updatedAt"]
+    },
+    "SavedPlace": {
+      "title": "SavedPlace",
+      "description": "Customer saved Home, Work, or Favourite destination inside Barabardiya Municipality.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "category": { "type": "string", "enum": ["HOME", "WORK", "FAVORITE"] },
+        "address": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "category", "address", "lat", "lng", "createdAt"]
+    },
+    "PassengerProfile": {
+      "title": "PassengerProfile",
+      "description": "Family member or emergency contact profile for booking for others or SOS sharing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "relation": { "type": "string" },
+        "trustedEmergency": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "relation", "trustedEmergency", "createdAt"]
+    },
+    "ScheduledRide": {
+      "title": "ScheduledRide",
+      "description": "Scheduled or recurring ride inside Barabardiya Municipality.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "AUTO"] },
+        "pickupAddress": { "type": "string" },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "dropoffAddress": { "type": "string" },
+        "dropoffLat": { "type": "number" },
+        "dropoffLng": { "type": "number" },
+        "scheduledDateTime": { "type": "string" },
+        "recurringRule": { "type": "string", "enum": ["ONCE", "DAILY", "WEEKDAYS", "WEEKLY"] },
+        "status": { "type": "string", "enum": ["SCHEDULED", "DISPATCHED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "vehicleType", "pickupAddress", "pickupLat", "pickupLng",
+        "dropoffAddress", "dropoffLat", "dropoffLng", "scheduledDateTime",
+        "recurringRule", "status", "createdAt"
+      ]
+    },
+    "LostAndFound": {
+      "title": "LostAndFound",
+      "description": "Customer lost and found report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rideId": { "type": "string" },
+        "itemTitle": { "type": "string" },
+        "description": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "FOUND", "CLOSED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "itemTitle", "description", "status", "createdAt", "updatedAt"]
+    },
+    "PromotionCampaign": {
+      "title": "PromotionCampaign",
+      "description": "Promotional coupon, first-ride discount, or seasonal campaign managed by Company Admin.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "discountNpr": { "type": "number" },
+        "firstRideOnly": { "type": "boolean" },
+        "expiryDate": { "type": "string" },
+        "budgetNpr": { "type": "number" },
+        "usedCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "discountNpr", "firstRideOnly", "expiryDate", "budgetNpr", "usedCount", "active", "createdAt", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable admin action & login audit log.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "details", "createdAt"]
+    },
+    "CompanyExpense": {
+      "title": "CompanyExpense",
+      "description": "Company operational expense record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amountNpr": { "type": "number" },
+        "recordedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "amountNpr", "recordedBy", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Role-scoped notification for ride updates, approvals, promos, and safety alerts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "DRIVER", "ADMIN"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "rideId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "title", "body", "type", "read", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Customer or driver support complaint or dispute.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userRole": { "type": "string", "enum": ["CUSTOMER", "DRIVER"] },
+        "userName": { "type": "string" },
+        "rideId": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userRole", "userName", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "CompanySettings": {
+      "title": "CompanySettings",
+      "description": "BARBARDIYA PATHAO fare, commission, operating hours, cancellation policy, and geofence config.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "bikeBaseFareNpr": { "type": "number" },
+        "bikePerKmNpr": { "type": "number" },
+        "autoBaseFareNpr": { "type": "number" },
+        "autoPerKmNpr": { "type": "number" },
+        "minFareNpr": { "type": "number" },
+        "maxFareNpr": { "type": "number" },
+        "commissionPercent": { "type": "number" },
+        "cashEnabled": { "type": "boolean" },
+        "esewaEnabled": { "type": "boolean" },
+        "khaltiEnabled": { "type": "boolean" },
+        "serviceActive": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "operatingHours": { "type": "string" },
+        "cancellationPolicy": { "type": "string" },
+        "minAppVersion": { "type": "string" },
+        "boundaryName": { "type": "string" },
+        "minLat": { "type": "number" },
+        "maxLat": { "type": "number" },
+        "minLng": { "type": "number" },
+        "maxLng": { "type": "number" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "companyName", "bikeBaseFareNpr", "bikePerKmNpr",
+        "autoBaseFareNpr", "autoPerKmNpr", "commissionPercent",
+        "cashEnabled", "esewaEnabled", "khaltiEnabled", "serviceActive",
+        "boundaryName", "minLat", "maxLat", "minLng", "maxLng",
+        "updatedBy", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Authorized company administrators." },
+    "/customers/{customerId}": { "schema": { "$ref": "#/entities/CustomerProfile" }, "description": "Customer profiles." },
+    "/drivers/{driverId}": { "schema": { "$ref": "#/entities/DriverProfile" }, "description": "Driver profiles & verification." },
+    "/driver_presence/{driverId}": { "schema": { "$ref": "#/entities/DriverPresence" }, "description": "Live driver presence inside Barabardiya." },
+    "/rides/{rideId}": { "schema": { "$ref": "#/entities/Ride" }, "description": "Ride requests & trips." },
+    "/rides/{rideId}/offers/{offerId}": { "schema": { "$ref": "#/entities/FareOffer" }, "description": "Multiple driver fare offers per ride." },
+    "/rides/{rideId}/messages/{messageId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "In-ride customer-driver chat." },
+    "/wallets/{userId}": { "schema": { "$ref": "#/entities/Wallet" }, "description": "Customer and driver wallets." },
+    "/wallet_transactions/{txId}": { "schema": { "$ref": "#/entities/WalletTransaction" }, "description": "Wallet ledger transactions." },
+    "/payout_requests/{reqId}": { "schema": { "$ref": "#/entities/PayoutOrRefundRequest" }, "description": "Withdrawals, refunds, and top-up verification requests." },
+    "/saved_places/{placeId}": { "schema": { "$ref": "#/entities/SavedPlace" }, "description": "Customer saved places inside Barabardiya." },
+    "/passenger_profiles/{profileId}": { "schema": { "$ref": "#/entities/PassengerProfile" }, "description": "Family & emergency contact profiles." },
+    "/scheduled_rides/{schedId}": { "schema": { "$ref": "#/entities/ScheduledRide" }, "description": "Scheduled & recurring rides." },
+    "/lost_found/{reportId}": { "schema": { "$ref": "#/entities/LostAndFound" }, "description": "Lost & found reports." },
+    "/promotions/{promoId}": { "schema": { "$ref": "#/entities/PromotionCampaign" }, "description": "Promo codes & referral campaigns." },
+    "/admin_audit_logs/{logId}": { "schema": { "$ref": "#/entities/AdminAuditLog" }, "description": "Company admin audit trail." },
+    "/company_expenses/{expenseId}": { "schema": { "$ref": "#/entities/CompanyExpense" }, "description": "Company operating expenses." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/AppNotification" }, "description": "Push & in-app notifications." },
+    "/complaints/{complaintId}": { "schema": { "$ref": "#/entities/Complaint" }, "description": "Support & dispute complaints." },
+    "/company_settings/{settingId}": { "schema": { "$ref": "#/entities/CompanySettings" }, "description": "Company settings & policy config." }
+  }
+}

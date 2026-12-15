@@ -1,0 +1,6 @@
+{
+  "name": "Barbardiya Pathao",
+  "description": "Ride-booking app for Bike and Auto rides operating exclusively inside Barabardiya Municipality, Bardiya, Nepal, with Customer, Driver, and Admin systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
